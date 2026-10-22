@@ -17,5 +17,6 @@ export const env = {
   DATABASE_URL: required("DATABASE_URL"),
   JWT_SECRET: jwtSecret,
   PORT: Number(process.env.PORT ?? 3000),
+  CORS_ORIGIN: process.env.CORS_ORIGIN ?? "http://localhost:3000",
   JWT_EXPIRES_IN: process.env.JWT_EXPIRES_IN ?? "15m",
 };
