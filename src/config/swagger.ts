@@ -27,10 +27,10 @@ const swaggerOptions: swaggerJSDoc.Options = {
 
     components: {
       securitySchemes: {
-        BearerAuth: {
-          type: "http",
-          scheme: "bearer",
-          bearerFormat: "JWT",
+        SessionCookie: {
+          type: "apiKey",
+          in: "cookie",
+          name: "session",
         },
       },
 
@@ -41,15 +41,18 @@ const swaggerOptions: swaggerJSDoc.Options = {
           properties: {
             message: {
               type: "string",
-              example:
-                "A valid email and a password of 8-128 characters are required",
+              example: "Invalid registration details",
+            },
+            fieldErrors: {
+              type: "object",
+              additionalProperties: { type: "string" },
             },
           },
         },
 
         User: {
           type: "object",
-          required: ["id", "fullName", "email"],
+          required: ["id", "fullName", "email", "phone", "role"],
           properties: {
             id: {
               type: "string",
@@ -65,6 +68,10 @@ const swaggerOptions: swaggerJSDoc.Options = {
               format: "email",
               example: "benjikorir@gmail.com",
             },
+            phone: {
+              type: "string",
+              example: "+254712345678",
+            },
             role: {
               type: "string",
               nullable: true,
@@ -76,7 +83,7 @@ const swaggerOptions: swaggerJSDoc.Options = {
 
         RegisterRequest: {
           type: "object",
-          required: ["fullName", "email", "password"],
+          required: ["fullName", "email", "phone", "password"],
           properties: {
             fullName: {
               type: "string",
@@ -87,6 +94,10 @@ const swaggerOptions: swaggerJSDoc.Options = {
               type: "string",
               format: "email",
               example: "benwil@gmail.com",
+            },
+            phone: {
+              type: "string",
+              example: "+254712345678",
             },
             password: {
               type: "string",
@@ -136,15 +147,10 @@ const swaggerOptions: swaggerJSDoc.Options = {
 
         AuthResponse: {
           type: "object",
-          required: ["user", "accessToken"],
+          required: ["user"],
           properties: {
             user: {
               $ref: "#/components/schemas/User",
-            },
-            accessToken: {
-              type: "string",
-              example:
-                "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyYjRkNTA1MC00ZDg5LTRlYjYtYjBkOC1lNjNmNDA3N2UzZjAiLCJlbWFpbCI6ImphbmUuZG9lQGV4YW1wbGUuY29tIiwidG9rZW4iOiJzdWJqZWN0In0.signature",
             },
           },
         },

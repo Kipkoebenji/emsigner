@@ -27,11 +27,16 @@ export type AggregateSigningKey = {
 export type SigningKeyMinAggregateOutputType = {
   id: string | null
   userId: string | null
-  keyId: string | null
-  publicKey: string | null
   algorithm: string | null
-  certificateUrl: string | null
-  isActive: boolean | null
+  certPem: string | null
+  chainPem: string | null
+  certSerial: string | null
+  certFingerprint: string | null
+  notBefore: Date | null
+  notAfter: Date | null
+  encryptedPrivateKey: runtime.Bytes | null
+  wrappedDek: runtime.Bytes | null
+  kekId: string | null
   createdAt: Date | null
   revokedAt: Date | null
 }
@@ -39,11 +44,16 @@ export type SigningKeyMinAggregateOutputType = {
 export type SigningKeyMaxAggregateOutputType = {
   id: string | null
   userId: string | null
-  keyId: string | null
-  publicKey: string | null
   algorithm: string | null
-  certificateUrl: string | null
-  isActive: boolean | null
+  certPem: string | null
+  chainPem: string | null
+  certSerial: string | null
+  certFingerprint: string | null
+  notBefore: Date | null
+  notAfter: Date | null
+  encryptedPrivateKey: runtime.Bytes | null
+  wrappedDek: runtime.Bytes | null
+  kekId: string | null
   createdAt: Date | null
   revokedAt: Date | null
 }
@@ -51,11 +61,16 @@ export type SigningKeyMaxAggregateOutputType = {
 export type SigningKeyCountAggregateOutputType = {
   id: number
   userId: number
-  keyId: number
-  publicKey: number
   algorithm: number
-  certificateUrl: number
-  isActive: number
+  certPem: number
+  chainPem: number
+  certSerial: number
+  certFingerprint: number
+  notBefore: number
+  notAfter: number
+  encryptedPrivateKey: number
+  wrappedDek: number
+  kekId: number
   createdAt: number
   revokedAt: number
   _all: number
@@ -65,11 +80,16 @@ export type SigningKeyCountAggregateOutputType = {
 export type SigningKeyMinAggregateInputType = {
   id?: true
   userId?: true
-  keyId?: true
-  publicKey?: true
   algorithm?: true
-  certificateUrl?: true
-  isActive?: true
+  certPem?: true
+  chainPem?: true
+  certSerial?: true
+  certFingerprint?: true
+  notBefore?: true
+  notAfter?: true
+  encryptedPrivateKey?: true
+  wrappedDek?: true
+  kekId?: true
   createdAt?: true
   revokedAt?: true
 }
@@ -77,11 +97,16 @@ export type SigningKeyMinAggregateInputType = {
 export type SigningKeyMaxAggregateInputType = {
   id?: true
   userId?: true
-  keyId?: true
-  publicKey?: true
   algorithm?: true
-  certificateUrl?: true
-  isActive?: true
+  certPem?: true
+  chainPem?: true
+  certSerial?: true
+  certFingerprint?: true
+  notBefore?: true
+  notAfter?: true
+  encryptedPrivateKey?: true
+  wrappedDek?: true
+  kekId?: true
   createdAt?: true
   revokedAt?: true
 }
@@ -89,11 +114,16 @@ export type SigningKeyMaxAggregateInputType = {
 export type SigningKeyCountAggregateInputType = {
   id?: true
   userId?: true
-  keyId?: true
-  publicKey?: true
   algorithm?: true
-  certificateUrl?: true
-  isActive?: true
+  certPem?: true
+  chainPem?: true
+  certSerial?: true
+  certFingerprint?: true
+  notBefore?: true
+  notAfter?: true
+  encryptedPrivateKey?: true
+  wrappedDek?: true
+  kekId?: true
   createdAt?: true
   revokedAt?: true
   _all?: true
@@ -174,11 +204,16 @@ export type SigningKeyGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inter
 export type SigningKeyGroupByOutputType = {
   id: string
   userId: string
-  keyId: string
-  publicKey: string
   algorithm: string
-  certificateUrl: string | null
-  isActive: boolean
+  certPem: string
+  chainPem: string
+  certSerial: string
+  certFingerprint: string
+  notBefore: Date
+  notAfter: Date
+  encryptedPrivateKey: runtime.Bytes
+  wrappedDek: runtime.Bytes
+  kekId: string
   createdAt: Date
   revokedAt: Date | null
   _count: SigningKeyCountAggregateOutputType | null
@@ -207,11 +242,16 @@ export type SigningKeyWhereInput = {
   NOT?: Prisma.SigningKeyWhereInput | Prisma.SigningKeyWhereInput[]
   id?: Prisma.StringFilter<"SigningKey"> | string
   userId?: Prisma.StringFilter<"SigningKey"> | string
-  keyId?: Prisma.StringFilter<"SigningKey"> | string
-  publicKey?: Prisma.StringFilter<"SigningKey"> | string
   algorithm?: Prisma.StringFilter<"SigningKey"> | string
-  certificateUrl?: Prisma.StringNullableFilter<"SigningKey"> | string | null
-  isActive?: Prisma.BoolFilter<"SigningKey"> | boolean
+  certPem?: Prisma.StringFilter<"SigningKey"> | string
+  chainPem?: Prisma.StringFilter<"SigningKey"> | string
+  certSerial?: Prisma.StringFilter<"SigningKey"> | string
+  certFingerprint?: Prisma.StringFilter<"SigningKey"> | string
+  notBefore?: Prisma.DateTimeFilter<"SigningKey"> | Date | string
+  notAfter?: Prisma.DateTimeFilter<"SigningKey"> | Date | string
+  encryptedPrivateKey?: Prisma.BytesFilter<"SigningKey"> | runtime.Bytes
+  wrappedDek?: Prisma.BytesFilter<"SigningKey"> | runtime.Bytes
+  kekId?: Prisma.StringFilter<"SigningKey"> | string
   createdAt?: Prisma.DateTimeFilter<"SigningKey"> | Date | string
   revokedAt?: Prisma.DateTimeNullableFilter<"SigningKey"> | Date | string | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -221,11 +261,16 @@ export type SigningKeyWhereInput = {
 export type SigningKeyOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
-  keyId?: Prisma.SortOrder
-  publicKey?: Prisma.SortOrder
   algorithm?: Prisma.SortOrder
-  certificateUrl?: Prisma.SortOrderInput | Prisma.SortOrder
-  isActive?: Prisma.SortOrder
+  certPem?: Prisma.SortOrder
+  chainPem?: Prisma.SortOrder
+  certSerial?: Prisma.SortOrder
+  certFingerprint?: Prisma.SortOrder
+  notBefore?: Prisma.SortOrder
+  notAfter?: Prisma.SortOrder
+  encryptedPrivateKey?: Prisma.SortOrder
+  wrappedDek?: Prisma.SortOrder
+  kekId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   revokedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
@@ -234,29 +279,39 @@ export type SigningKeyOrderByWithRelationInput = {
 
 export type SigningKeyWhereUniqueInput = Prisma.AtLeast<{
   id?: string
-  keyId?: string
+  certSerial?: string
   AND?: Prisma.SigningKeyWhereInput | Prisma.SigningKeyWhereInput[]
   OR?: Prisma.SigningKeyWhereInput[]
   NOT?: Prisma.SigningKeyWhereInput | Prisma.SigningKeyWhereInput[]
   userId?: Prisma.StringFilter<"SigningKey"> | string
-  publicKey?: Prisma.StringFilter<"SigningKey"> | string
   algorithm?: Prisma.StringFilter<"SigningKey"> | string
-  certificateUrl?: Prisma.StringNullableFilter<"SigningKey"> | string | null
-  isActive?: Prisma.BoolFilter<"SigningKey"> | boolean
+  certPem?: Prisma.StringFilter<"SigningKey"> | string
+  chainPem?: Prisma.StringFilter<"SigningKey"> | string
+  certFingerprint?: Prisma.StringFilter<"SigningKey"> | string
+  notBefore?: Prisma.DateTimeFilter<"SigningKey"> | Date | string
+  notAfter?: Prisma.DateTimeFilter<"SigningKey"> | Date | string
+  encryptedPrivateKey?: Prisma.BytesFilter<"SigningKey"> | runtime.Bytes
+  wrappedDek?: Prisma.BytesFilter<"SigningKey"> | runtime.Bytes
+  kekId?: Prisma.StringFilter<"SigningKey"> | string
   createdAt?: Prisma.DateTimeFilter<"SigningKey"> | Date | string
   revokedAt?: Prisma.DateTimeNullableFilter<"SigningKey"> | Date | string | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   signatures?: Prisma.SignatureListRelationFilter
-}, "id" | "keyId">
+}, "id" | "certSerial">
 
 export type SigningKeyOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
-  keyId?: Prisma.SortOrder
-  publicKey?: Prisma.SortOrder
   algorithm?: Prisma.SortOrder
-  certificateUrl?: Prisma.SortOrderInput | Prisma.SortOrder
-  isActive?: Prisma.SortOrder
+  certPem?: Prisma.SortOrder
+  chainPem?: Prisma.SortOrder
+  certSerial?: Prisma.SortOrder
+  certFingerprint?: Prisma.SortOrder
+  notBefore?: Prisma.SortOrder
+  notAfter?: Prisma.SortOrder
+  encryptedPrivateKey?: Prisma.SortOrder
+  wrappedDek?: Prisma.SortOrder
+  kekId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   revokedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.SigningKeyCountOrderByAggregateInput
@@ -270,22 +325,32 @@ export type SigningKeyScalarWhereWithAggregatesInput = {
   NOT?: Prisma.SigningKeyScalarWhereWithAggregatesInput | Prisma.SigningKeyScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"SigningKey"> | string
   userId?: Prisma.StringWithAggregatesFilter<"SigningKey"> | string
-  keyId?: Prisma.StringWithAggregatesFilter<"SigningKey"> | string
-  publicKey?: Prisma.StringWithAggregatesFilter<"SigningKey"> | string
   algorithm?: Prisma.StringWithAggregatesFilter<"SigningKey"> | string
-  certificateUrl?: Prisma.StringNullableWithAggregatesFilter<"SigningKey"> | string | null
-  isActive?: Prisma.BoolWithAggregatesFilter<"SigningKey"> | boolean
+  certPem?: Prisma.StringWithAggregatesFilter<"SigningKey"> | string
+  chainPem?: Prisma.StringWithAggregatesFilter<"SigningKey"> | string
+  certSerial?: Prisma.StringWithAggregatesFilter<"SigningKey"> | string
+  certFingerprint?: Prisma.StringWithAggregatesFilter<"SigningKey"> | string
+  notBefore?: Prisma.DateTimeWithAggregatesFilter<"SigningKey"> | Date | string
+  notAfter?: Prisma.DateTimeWithAggregatesFilter<"SigningKey"> | Date | string
+  encryptedPrivateKey?: Prisma.BytesWithAggregatesFilter<"SigningKey"> | runtime.Bytes
+  wrappedDek?: Prisma.BytesWithAggregatesFilter<"SigningKey"> | runtime.Bytes
+  kekId?: Prisma.StringWithAggregatesFilter<"SigningKey"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"SigningKey"> | Date | string
   revokedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"SigningKey"> | Date | string | null
 }
 
 export type SigningKeyCreateInput = {
   id?: string
-  keyId: string
-  publicKey: string
   algorithm: string
-  certificateUrl?: string | null
-  isActive?: boolean
+  certPem: string
+  chainPem: string
+  certSerial: string
+  certFingerprint: string
+  notBefore: Date | string
+  notAfter: Date | string
+  encryptedPrivateKey: runtime.Bytes
+  wrappedDek: runtime.Bytes
+  kekId: string
   createdAt?: Date | string
   revokedAt?: Date | string | null
   user: Prisma.UserCreateNestedOneWithoutSigningKeysInput
@@ -295,11 +360,16 @@ export type SigningKeyCreateInput = {
 export type SigningKeyUncheckedCreateInput = {
   id?: string
   userId: string
-  keyId: string
-  publicKey: string
   algorithm: string
-  certificateUrl?: string | null
-  isActive?: boolean
+  certPem: string
+  chainPem: string
+  certSerial: string
+  certFingerprint: string
+  notBefore: Date | string
+  notAfter: Date | string
+  encryptedPrivateKey: runtime.Bytes
+  wrappedDek: runtime.Bytes
+  kekId: string
   createdAt?: Date | string
   revokedAt?: Date | string | null
   signatures?: Prisma.SignatureUncheckedCreateNestedManyWithoutSigningKeyInput
@@ -307,11 +377,16 @@ export type SigningKeyUncheckedCreateInput = {
 
 export type SigningKeyUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  keyId?: Prisma.StringFieldUpdateOperationsInput | string
-  publicKey?: Prisma.StringFieldUpdateOperationsInput | string
   algorithm?: Prisma.StringFieldUpdateOperationsInput | string
-  certificateUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  certPem?: Prisma.StringFieldUpdateOperationsInput | string
+  chainPem?: Prisma.StringFieldUpdateOperationsInput | string
+  certSerial?: Prisma.StringFieldUpdateOperationsInput | string
+  certFingerprint?: Prisma.StringFieldUpdateOperationsInput | string
+  notBefore?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  notAfter?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  encryptedPrivateKey?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
+  wrappedDek?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
+  kekId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   user?: Prisma.UserUpdateOneRequiredWithoutSigningKeysNestedInput
@@ -321,11 +396,16 @@ export type SigningKeyUpdateInput = {
 export type SigningKeyUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  keyId?: Prisma.StringFieldUpdateOperationsInput | string
-  publicKey?: Prisma.StringFieldUpdateOperationsInput | string
   algorithm?: Prisma.StringFieldUpdateOperationsInput | string
-  certificateUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  certPem?: Prisma.StringFieldUpdateOperationsInput | string
+  chainPem?: Prisma.StringFieldUpdateOperationsInput | string
+  certSerial?: Prisma.StringFieldUpdateOperationsInput | string
+  certFingerprint?: Prisma.StringFieldUpdateOperationsInput | string
+  notBefore?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  notAfter?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  encryptedPrivateKey?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
+  wrappedDek?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
+  kekId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   signatures?: Prisma.SignatureUncheckedUpdateManyWithoutSigningKeyNestedInput
@@ -334,22 +414,32 @@ export type SigningKeyUncheckedUpdateInput = {
 export type SigningKeyCreateManyInput = {
   id?: string
   userId: string
-  keyId: string
-  publicKey: string
   algorithm: string
-  certificateUrl?: string | null
-  isActive?: boolean
+  certPem: string
+  chainPem: string
+  certSerial: string
+  certFingerprint: string
+  notBefore: Date | string
+  notAfter: Date | string
+  encryptedPrivateKey: runtime.Bytes
+  wrappedDek: runtime.Bytes
+  kekId: string
   createdAt?: Date | string
   revokedAt?: Date | string | null
 }
 
 export type SigningKeyUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  keyId?: Prisma.StringFieldUpdateOperationsInput | string
-  publicKey?: Prisma.StringFieldUpdateOperationsInput | string
   algorithm?: Prisma.StringFieldUpdateOperationsInput | string
-  certificateUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  certPem?: Prisma.StringFieldUpdateOperationsInput | string
+  chainPem?: Prisma.StringFieldUpdateOperationsInput | string
+  certSerial?: Prisma.StringFieldUpdateOperationsInput | string
+  certFingerprint?: Prisma.StringFieldUpdateOperationsInput | string
+  notBefore?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  notAfter?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  encryptedPrivateKey?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
+  wrappedDek?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
+  kekId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -357,11 +447,16 @@ export type SigningKeyUpdateManyMutationInput = {
 export type SigningKeyUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  keyId?: Prisma.StringFieldUpdateOperationsInput | string
-  publicKey?: Prisma.StringFieldUpdateOperationsInput | string
   algorithm?: Prisma.StringFieldUpdateOperationsInput | string
-  certificateUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  certPem?: Prisma.StringFieldUpdateOperationsInput | string
+  chainPem?: Prisma.StringFieldUpdateOperationsInput | string
+  certSerial?: Prisma.StringFieldUpdateOperationsInput | string
+  certFingerprint?: Prisma.StringFieldUpdateOperationsInput | string
+  notBefore?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  notAfter?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  encryptedPrivateKey?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
+  wrappedDek?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
+  kekId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -384,11 +479,16 @@ export type SigningKeyScalarRelationFilter = {
 export type SigningKeyCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
-  keyId?: Prisma.SortOrder
-  publicKey?: Prisma.SortOrder
   algorithm?: Prisma.SortOrder
-  certificateUrl?: Prisma.SortOrder
-  isActive?: Prisma.SortOrder
+  certPem?: Prisma.SortOrder
+  chainPem?: Prisma.SortOrder
+  certSerial?: Prisma.SortOrder
+  certFingerprint?: Prisma.SortOrder
+  notBefore?: Prisma.SortOrder
+  notAfter?: Prisma.SortOrder
+  encryptedPrivateKey?: Prisma.SortOrder
+  wrappedDek?: Prisma.SortOrder
+  kekId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   revokedAt?: Prisma.SortOrder
 }
@@ -396,11 +496,16 @@ export type SigningKeyCountOrderByAggregateInput = {
 export type SigningKeyMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
-  keyId?: Prisma.SortOrder
-  publicKey?: Prisma.SortOrder
   algorithm?: Prisma.SortOrder
-  certificateUrl?: Prisma.SortOrder
-  isActive?: Prisma.SortOrder
+  certPem?: Prisma.SortOrder
+  chainPem?: Prisma.SortOrder
+  certSerial?: Prisma.SortOrder
+  certFingerprint?: Prisma.SortOrder
+  notBefore?: Prisma.SortOrder
+  notAfter?: Prisma.SortOrder
+  encryptedPrivateKey?: Prisma.SortOrder
+  wrappedDek?: Prisma.SortOrder
+  kekId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   revokedAt?: Prisma.SortOrder
 }
@@ -408,11 +513,16 @@ export type SigningKeyMaxOrderByAggregateInput = {
 export type SigningKeyMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
-  keyId?: Prisma.SortOrder
-  publicKey?: Prisma.SortOrder
   algorithm?: Prisma.SortOrder
-  certificateUrl?: Prisma.SortOrder
-  isActive?: Prisma.SortOrder
+  certPem?: Prisma.SortOrder
+  chainPem?: Prisma.SortOrder
+  certSerial?: Prisma.SortOrder
+  certFingerprint?: Prisma.SortOrder
+  notBefore?: Prisma.SortOrder
+  notAfter?: Prisma.SortOrder
+  encryptedPrivateKey?: Prisma.SortOrder
+  wrappedDek?: Prisma.SortOrder
+  kekId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   revokedAt?: Prisma.SortOrder
 }
@@ -473,17 +583,22 @@ export type SigningKeyUpdateOneRequiredWithoutSignaturesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.SigningKeyUpdateToOneWithWhereWithoutSignaturesInput, Prisma.SigningKeyUpdateWithoutSignaturesInput>, Prisma.SigningKeyUncheckedUpdateWithoutSignaturesInput>
 }
 
-export type BoolFieldUpdateOperationsInput = {
-  set?: boolean
+export type BytesFieldUpdateOperationsInput = {
+  set?: runtime.Bytes
 }
 
 export type SigningKeyCreateWithoutUserInput = {
   id?: string
-  keyId: string
-  publicKey: string
   algorithm: string
-  certificateUrl?: string | null
-  isActive?: boolean
+  certPem: string
+  chainPem: string
+  certSerial: string
+  certFingerprint: string
+  notBefore: Date | string
+  notAfter: Date | string
+  encryptedPrivateKey: runtime.Bytes
+  wrappedDek: runtime.Bytes
+  kekId: string
   createdAt?: Date | string
   revokedAt?: Date | string | null
   signatures?: Prisma.SignatureCreateNestedManyWithoutSigningKeyInput
@@ -491,11 +606,16 @@ export type SigningKeyCreateWithoutUserInput = {
 
 export type SigningKeyUncheckedCreateWithoutUserInput = {
   id?: string
-  keyId: string
-  publicKey: string
   algorithm: string
-  certificateUrl?: string | null
-  isActive?: boolean
+  certPem: string
+  chainPem: string
+  certSerial: string
+  certFingerprint: string
+  notBefore: Date | string
+  notAfter: Date | string
+  encryptedPrivateKey: runtime.Bytes
+  wrappedDek: runtime.Bytes
+  kekId: string
   createdAt?: Date | string
   revokedAt?: Date | string | null
   signatures?: Prisma.SignatureUncheckedCreateNestedManyWithoutSigningKeyInput
@@ -533,22 +653,32 @@ export type SigningKeyScalarWhereInput = {
   NOT?: Prisma.SigningKeyScalarWhereInput | Prisma.SigningKeyScalarWhereInput[]
   id?: Prisma.StringFilter<"SigningKey"> | string
   userId?: Prisma.StringFilter<"SigningKey"> | string
-  keyId?: Prisma.StringFilter<"SigningKey"> | string
-  publicKey?: Prisma.StringFilter<"SigningKey"> | string
   algorithm?: Prisma.StringFilter<"SigningKey"> | string
-  certificateUrl?: Prisma.StringNullableFilter<"SigningKey"> | string | null
-  isActive?: Prisma.BoolFilter<"SigningKey"> | boolean
+  certPem?: Prisma.StringFilter<"SigningKey"> | string
+  chainPem?: Prisma.StringFilter<"SigningKey"> | string
+  certSerial?: Prisma.StringFilter<"SigningKey"> | string
+  certFingerprint?: Prisma.StringFilter<"SigningKey"> | string
+  notBefore?: Prisma.DateTimeFilter<"SigningKey"> | Date | string
+  notAfter?: Prisma.DateTimeFilter<"SigningKey"> | Date | string
+  encryptedPrivateKey?: Prisma.BytesFilter<"SigningKey"> | runtime.Bytes
+  wrappedDek?: Prisma.BytesFilter<"SigningKey"> | runtime.Bytes
+  kekId?: Prisma.StringFilter<"SigningKey"> | string
   createdAt?: Prisma.DateTimeFilter<"SigningKey"> | Date | string
   revokedAt?: Prisma.DateTimeNullableFilter<"SigningKey"> | Date | string | null
 }
 
 export type SigningKeyCreateWithoutSignaturesInput = {
   id?: string
-  keyId: string
-  publicKey: string
   algorithm: string
-  certificateUrl?: string | null
-  isActive?: boolean
+  certPem: string
+  chainPem: string
+  certSerial: string
+  certFingerprint: string
+  notBefore: Date | string
+  notAfter: Date | string
+  encryptedPrivateKey: runtime.Bytes
+  wrappedDek: runtime.Bytes
+  kekId: string
   createdAt?: Date | string
   revokedAt?: Date | string | null
   user: Prisma.UserCreateNestedOneWithoutSigningKeysInput
@@ -557,11 +687,16 @@ export type SigningKeyCreateWithoutSignaturesInput = {
 export type SigningKeyUncheckedCreateWithoutSignaturesInput = {
   id?: string
   userId: string
-  keyId: string
-  publicKey: string
   algorithm: string
-  certificateUrl?: string | null
-  isActive?: boolean
+  certPem: string
+  chainPem: string
+  certSerial: string
+  certFingerprint: string
+  notBefore: Date | string
+  notAfter: Date | string
+  encryptedPrivateKey: runtime.Bytes
+  wrappedDek: runtime.Bytes
+  kekId: string
   createdAt?: Date | string
   revokedAt?: Date | string | null
 }
@@ -584,11 +719,16 @@ export type SigningKeyUpdateToOneWithWhereWithoutSignaturesInput = {
 
 export type SigningKeyUpdateWithoutSignaturesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  keyId?: Prisma.StringFieldUpdateOperationsInput | string
-  publicKey?: Prisma.StringFieldUpdateOperationsInput | string
   algorithm?: Prisma.StringFieldUpdateOperationsInput | string
-  certificateUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  certPem?: Prisma.StringFieldUpdateOperationsInput | string
+  chainPem?: Prisma.StringFieldUpdateOperationsInput | string
+  certSerial?: Prisma.StringFieldUpdateOperationsInput | string
+  certFingerprint?: Prisma.StringFieldUpdateOperationsInput | string
+  notBefore?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  notAfter?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  encryptedPrivateKey?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
+  wrappedDek?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
+  kekId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   user?: Prisma.UserUpdateOneRequiredWithoutSigningKeysNestedInput
@@ -597,33 +737,48 @@ export type SigningKeyUpdateWithoutSignaturesInput = {
 export type SigningKeyUncheckedUpdateWithoutSignaturesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  keyId?: Prisma.StringFieldUpdateOperationsInput | string
-  publicKey?: Prisma.StringFieldUpdateOperationsInput | string
   algorithm?: Prisma.StringFieldUpdateOperationsInput | string
-  certificateUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  certPem?: Prisma.StringFieldUpdateOperationsInput | string
+  chainPem?: Prisma.StringFieldUpdateOperationsInput | string
+  certSerial?: Prisma.StringFieldUpdateOperationsInput | string
+  certFingerprint?: Prisma.StringFieldUpdateOperationsInput | string
+  notBefore?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  notAfter?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  encryptedPrivateKey?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
+  wrappedDek?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
+  kekId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type SigningKeyCreateManyUserInput = {
   id?: string
-  keyId: string
-  publicKey: string
   algorithm: string
-  certificateUrl?: string | null
-  isActive?: boolean
+  certPem: string
+  chainPem: string
+  certSerial: string
+  certFingerprint: string
+  notBefore: Date | string
+  notAfter: Date | string
+  encryptedPrivateKey: runtime.Bytes
+  wrappedDek: runtime.Bytes
+  kekId: string
   createdAt?: Date | string
   revokedAt?: Date | string | null
 }
 
 export type SigningKeyUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  keyId?: Prisma.StringFieldUpdateOperationsInput | string
-  publicKey?: Prisma.StringFieldUpdateOperationsInput | string
   algorithm?: Prisma.StringFieldUpdateOperationsInput | string
-  certificateUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  certPem?: Prisma.StringFieldUpdateOperationsInput | string
+  chainPem?: Prisma.StringFieldUpdateOperationsInput | string
+  certSerial?: Prisma.StringFieldUpdateOperationsInput | string
+  certFingerprint?: Prisma.StringFieldUpdateOperationsInput | string
+  notBefore?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  notAfter?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  encryptedPrivateKey?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
+  wrappedDek?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
+  kekId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   signatures?: Prisma.SignatureUpdateManyWithoutSigningKeyNestedInput
@@ -631,11 +786,16 @@ export type SigningKeyUpdateWithoutUserInput = {
 
 export type SigningKeyUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  keyId?: Prisma.StringFieldUpdateOperationsInput | string
-  publicKey?: Prisma.StringFieldUpdateOperationsInput | string
   algorithm?: Prisma.StringFieldUpdateOperationsInput | string
-  certificateUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  certPem?: Prisma.StringFieldUpdateOperationsInput | string
+  chainPem?: Prisma.StringFieldUpdateOperationsInput | string
+  certSerial?: Prisma.StringFieldUpdateOperationsInput | string
+  certFingerprint?: Prisma.StringFieldUpdateOperationsInput | string
+  notBefore?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  notAfter?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  encryptedPrivateKey?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
+  wrappedDek?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
+  kekId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   signatures?: Prisma.SignatureUncheckedUpdateManyWithoutSigningKeyNestedInput
@@ -643,11 +803,16 @@ export type SigningKeyUncheckedUpdateWithoutUserInput = {
 
 export type SigningKeyUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  keyId?: Prisma.StringFieldUpdateOperationsInput | string
-  publicKey?: Prisma.StringFieldUpdateOperationsInput | string
   algorithm?: Prisma.StringFieldUpdateOperationsInput | string
-  certificateUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  certPem?: Prisma.StringFieldUpdateOperationsInput | string
+  chainPem?: Prisma.StringFieldUpdateOperationsInput | string
+  certSerial?: Prisma.StringFieldUpdateOperationsInput | string
+  certFingerprint?: Prisma.StringFieldUpdateOperationsInput | string
+  notBefore?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  notAfter?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  encryptedPrivateKey?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
+  wrappedDek?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
+  kekId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -686,11 +851,16 @@ export type SigningKeyCountOutputTypeCountSignaturesArgs<ExtArgs extends runtime
 export type SigningKeySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
-  keyId?: boolean
-  publicKey?: boolean
   algorithm?: boolean
-  certificateUrl?: boolean
-  isActive?: boolean
+  certPem?: boolean
+  chainPem?: boolean
+  certSerial?: boolean
+  certFingerprint?: boolean
+  notBefore?: boolean
+  notAfter?: boolean
+  encryptedPrivateKey?: boolean
+  wrappedDek?: boolean
+  kekId?: boolean
   createdAt?: boolean
   revokedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -701,11 +871,16 @@ export type SigningKeySelect<ExtArgs extends runtime.Types.Extensions.InternalAr
 export type SigningKeySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
-  keyId?: boolean
-  publicKey?: boolean
   algorithm?: boolean
-  certificateUrl?: boolean
-  isActive?: boolean
+  certPem?: boolean
+  chainPem?: boolean
+  certSerial?: boolean
+  certFingerprint?: boolean
+  notBefore?: boolean
+  notAfter?: boolean
+  encryptedPrivateKey?: boolean
+  wrappedDek?: boolean
+  kekId?: boolean
   createdAt?: boolean
   revokedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -714,11 +889,16 @@ export type SigningKeySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
 export type SigningKeySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
-  keyId?: boolean
-  publicKey?: boolean
   algorithm?: boolean
-  certificateUrl?: boolean
-  isActive?: boolean
+  certPem?: boolean
+  chainPem?: boolean
+  certSerial?: boolean
+  certFingerprint?: boolean
+  notBefore?: boolean
+  notAfter?: boolean
+  encryptedPrivateKey?: boolean
+  wrappedDek?: boolean
+  kekId?: boolean
   createdAt?: boolean
   revokedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -727,16 +907,21 @@ export type SigningKeySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
 export type SigningKeySelectScalar = {
   id?: boolean
   userId?: boolean
-  keyId?: boolean
-  publicKey?: boolean
   algorithm?: boolean
-  certificateUrl?: boolean
-  isActive?: boolean
+  certPem?: boolean
+  chainPem?: boolean
+  certSerial?: boolean
+  certFingerprint?: boolean
+  notBefore?: boolean
+  notAfter?: boolean
+  encryptedPrivateKey?: boolean
+  wrappedDek?: boolean
+  kekId?: boolean
   createdAt?: boolean
   revokedAt?: boolean
 }
 
-export type SigningKeyOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "keyId" | "publicKey" | "algorithm" | "certificateUrl" | "isActive" | "createdAt" | "revokedAt", ExtArgs["result"]["signingKey"]>
+export type SigningKeyOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "algorithm" | "certPem" | "chainPem" | "certSerial" | "certFingerprint" | "notBefore" | "notAfter" | "encryptedPrivateKey" | "wrappedDek" | "kekId" | "createdAt" | "revokedAt", ExtArgs["result"]["signingKey"]>
 export type SigningKeyInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   signatures?: boolean | Prisma.SigningKey$signaturesArgs<ExtArgs>
@@ -758,11 +943,16 @@ export type $SigningKeyPayload<ExtArgs extends runtime.Types.Extensions.Internal
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     userId: string
-    keyId: string
-    publicKey: string
     algorithm: string
-    certificateUrl: string | null
-    isActive: boolean
+    certPem: string
+    chainPem: string
+    certSerial: string
+    certFingerprint: string
+    notBefore: Date
+    notAfter: Date
+    encryptedPrivateKey: runtime.Bytes
+    wrappedDek: runtime.Bytes
+    kekId: string
     createdAt: Date
     revokedAt: Date | null
   }, ExtArgs["result"]["signingKey"]>
@@ -1192,11 +1382,16 @@ export interface Prisma__SigningKeyClient<T, Null = never, ExtArgs extends runti
 export interface SigningKeyFieldRefs {
   readonly id: Prisma.FieldRef<"SigningKey", 'String'>
   readonly userId: Prisma.FieldRef<"SigningKey", 'String'>
-  readonly keyId: Prisma.FieldRef<"SigningKey", 'String'>
-  readonly publicKey: Prisma.FieldRef<"SigningKey", 'String'>
   readonly algorithm: Prisma.FieldRef<"SigningKey", 'String'>
-  readonly certificateUrl: Prisma.FieldRef<"SigningKey", 'String'>
-  readonly isActive: Prisma.FieldRef<"SigningKey", 'Boolean'>
+  readonly certPem: Prisma.FieldRef<"SigningKey", 'String'>
+  readonly chainPem: Prisma.FieldRef<"SigningKey", 'String'>
+  readonly certSerial: Prisma.FieldRef<"SigningKey", 'String'>
+  readonly certFingerprint: Prisma.FieldRef<"SigningKey", 'String'>
+  readonly notBefore: Prisma.FieldRef<"SigningKey", 'DateTime'>
+  readonly notAfter: Prisma.FieldRef<"SigningKey", 'DateTime'>
+  readonly encryptedPrivateKey: Prisma.FieldRef<"SigningKey", 'Bytes'>
+  readonly wrappedDek: Prisma.FieldRef<"SigningKey", 'Bytes'>
+  readonly kekId: Prisma.FieldRef<"SigningKey", 'String'>
   readonly createdAt: Prisma.FieldRef<"SigningKey", 'DateTime'>
   readonly revokedAt: Prisma.FieldRef<"SigningKey", 'DateTime'>
 }

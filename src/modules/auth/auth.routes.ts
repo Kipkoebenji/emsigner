@@ -1,5 +1,6 @@
 import { Router } from "express";
-import { authenticate, authorize } from "../../middlewares/auth.middleware.js";
+import rateLimit from "express-rate-limit";
+import { requireAuth, requireRole } from "./auth.middleware.js";
 import * as controller from "./auth.controller.js";
 import {
   validateAssignRole,
@@ -8,6 +9,13 @@ import {
 } from "./auth.validation.js";
 
 const router = Router();
+const authRateLimit = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 10,
+  standardHeaders: "draft-8",
+  legacyHeaders: false,
+  message: { message: "Too many authentication attempts; try again later" },
+});
 
 /**
  * @openapi
@@ -24,7 +32,7 @@ const router = Router();
  *             $ref: '#/components/schemas/RegisterRequest'
  *     responses:
  *       "201":
- *         description: User registered successfully
+ *         description: User registered successfully; session cookie set
  *         content:
  *           application/json:
  *             schema:
@@ -42,7 +50,12 @@ const router = Router();
  *             schema:
  *               $ref: '#/components/schemas/ErrorResponse'
  */
-router.post("/register", validateRegistration, controller.register);
+router.post(
+  "/register",
+  authRateLimit,
+  validateRegistration,
+  controller.register,
+);
 
 /**
  * @openapi
@@ -59,7 +72,7 @@ router.post("/register", validateRegistration, controller.register);
  *             $ref: '#/components/schemas/LoginRequest'
  *     responses:
  *       "200":
- *         description: Login successful
+ *         description: Login successful; session cookie set
  *         content:
  *           application/json:
  *             schema:
@@ -83,18 +96,18 @@ router.post("/register", validateRegistration, controller.register);
  *             schema:
  *               $ref: '#/components/schemas/ErrorResponse'
  */
-router.post("/login", validateLogin, controller.login);
+router.post("/login", authRateLimit, validateLogin, controller.login);
 
 /**
  * @openapi
  * /api/auth/me:
  *   get:
  *     summary: Get the current authenticated user
- *     description: Returns the currently authenticated user from the JWT payload.
+ *     description: Returns the currently authenticated user.
  *     tags:
  *       - Authentication
  *     security:
- *       - BearerAuth: []
+ *       - SessionCookie: []
  *     responses:
  *       "200":
  *         description: Current user retrieved successfully
@@ -115,7 +128,20 @@ router.post("/login", validateLogin, controller.login);
  *             schema:
  *               $ref: '#/components/schemas/ErrorResponse'
  */
-router.get("/me", authenticate, controller.me);
+router.get("/me", requireAuth, controller.me);
+
+/**
+ * @openapi
+ * /api/auth/logout:
+ *   post:
+ *     summary: Log out the current session
+ *     tags:
+ *       - Authentication
+ *     responses:
+ *       "204":
+ *         description: Session cookie cleared
+ */
+router.post("/logout", controller.logout);
 
 /**
  * @openapi
@@ -126,7 +152,7 @@ router.get("/me", authenticate, controller.me);
  *     tags:
  *       - Authentication
  *     security:
- *       - BearerAuth: []
+ *       - SessionCookie: []
  *     requestBody:
  *       required: true
  *       content:
@@ -167,8 +193,8 @@ router.get("/me", authenticate, controller.me);
  */
 router.post(
   "/users",
-  authenticate,
-  authorize("CHAIRPERSON"),
+  requireAuth,
+  requireRole("CHAIRPERSON"),
   validateAssignRole,
   controller.assignRole,
 );

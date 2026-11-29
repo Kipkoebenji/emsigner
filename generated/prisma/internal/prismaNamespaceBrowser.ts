@@ -79,6 +79,7 @@ export const UserScalarFieldEnum = {
   id: 'id',
   fullName: 'fullName',
   email: 'email',
+  phone: 'phone',
   passwordHash: 'passwordHash',
   role: 'role',
   createdAt: 'createdAt',
@@ -133,11 +134,16 @@ export type SignatureScalarFieldEnum = (typeof SignatureScalarFieldEnum)[keyof t
 export const SigningKeyScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
-  keyId: 'keyId',
-  publicKey: 'publicKey',
   algorithm: 'algorithm',
-  certificateUrl: 'certificateUrl',
-  isActive: 'isActive',
+  certPem: 'certPem',
+  chainPem: 'chainPem',
+  certSerial: 'certSerial',
+  certFingerprint: 'certFingerprint',
+  notBefore: 'notBefore',
+  notAfter: 'notAfter',
+  encryptedPrivateKey: 'encryptedPrivateKey',
+  wrappedDek: 'wrappedDek',
+  kekId: 'kekId',
   createdAt: 'createdAt',
   revokedAt: 'revokedAt'
 } as const

@@ -3,6 +3,7 @@ import type { UserRole } from "../../../generated/prisma/enums.js";
 export type RegisterInput = {
   fullName: string;
   email: string;
+  phone: string;
   password: string;
 };
 

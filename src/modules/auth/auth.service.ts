@@ -1,50 +1,52 @@
-import { SignJWT } from "jose";
 import { prisma } from "../../../lib/prisma.js";
-import type { UserRole } from "../../../generated/prisma/enums.js";
-import { env } from "../../config/env.js";
 import { hashPassword, verifyPassword } from "../../utils/password.js";
 import type {
   AssignRoleInput,
   LoginInput,
   RegisterInput,
 } from "./auth.types.js";
+import { signToken } from "./token.js";
 
-const secret = new TextEncoder().encode(env.JWT_SECRET);
 const publicUser = {
   id: true,
   fullName: true,
   email: true,
+  phone: true,
   role: true,
 } as const;
-
-const tokenFor = async (user: {
-  id: string;
-  fullName: string;
-  email: string;
-  role: UserRole | null;
-}) =>
-  new SignJWT({ email: user.email, fullName: user.fullName, role: user.role })
-    .setProtectedHeader({ alg: "HS256", typ: "JWT" })
-    .setSubject(user.id)
-    .setIssuedAt()
-    .setExpirationTime(env.JWT_EXPIRES_IN)
-    .sign(secret);
 
 const createUser = async (input: RegisterInput) => {
   const user = await prisma.user.create({
     data: {
       fullName: input.fullName,
       email: input.email.toLowerCase(),
+      phone: input.phone,
       passwordHash: await hashPassword(input.password),
       role: null,
     },
     select: publicUser,
   });
 
-  return { user, accessToken: await tokenFor(user) };
+  return { user, token: await signToken(user) };
 };
 
-export const register = (input: RegisterInput) => createUser(input);
+export const register = async (input: RegisterInput) => {
+  try {
+    return await createUser(input);
+  } catch (error: unknown) {
+    if (
+      error &&
+      typeof error === "object" &&
+      "code" in error &&
+      error.code === "P2002"
+    ) {
+      const conflict = new Error("An account with this email already exists");
+      Object.assign(conflict, { statusCode: 409 });
+      throw conflict;
+    }
+    throw error;
+  }
+};
 
 export const assignRole = async ({ email, role }: AssignRoleInput) => {
   try {
@@ -82,9 +84,10 @@ export const login = async ({ email, password }: LoginInput) => {
     id: user.id,
     fullName: user.fullName,
     email: user.email,
+    phone: user.phone,
     role: user.role,
   };
-  return { user: safeUser, accessToken: await tokenFor(safeUser) };
+  return { user: safeUser, token: await signToken(safeUser) };
 };
 
 export const getCurrentUser = async (id: string) => {

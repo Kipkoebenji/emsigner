@@ -909,6 +909,7 @@ export const UserScalarFieldEnum = {
   id: 'id',
   fullName: 'fullName',
   email: 'email',
+  phone: 'phone',
   passwordHash: 'passwordHash',
   role: 'role',
   createdAt: 'createdAt',
@@ -963,11 +964,16 @@ export type SignatureScalarFieldEnum = (typeof SignatureScalarFieldEnum)[keyof t
 export const SigningKeyScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
-  keyId: 'keyId',
-  publicKey: 'publicKey',
   algorithm: 'algorithm',
-  certificateUrl: 'certificateUrl',
-  isActive: 'isActive',
+  certPem: 'certPem',
+  chainPem: 'chainPem',
+  certSerial: 'certSerial',
+  certFingerprint: 'certFingerprint',
+  notBefore: 'notBefore',
+  notAfter: 'notAfter',
+  encryptedPrivateKey: 'encryptedPrivateKey',
+  wrappedDek: 'wrappedDek',
+  kekId: 'kekId',
   createdAt: 'createdAt',
   revokedAt: 'revokedAt'
 } as const
@@ -1105,9 +1111,16 @@ export type ListEnumSignerStatusFieldRefInput<$PrismaModel> = FieldRefInputType<
 
 
 /**
- * Reference to a field of type 'Boolean'
+ * Reference to a field of type 'Bytes'
  */
-export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
+export type BytesFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Bytes'>
+    
+
+
+/**
+ * Reference to a field of type 'Bytes[]'
+ */
+export type ListBytesFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Bytes[]'>
     
 
 
