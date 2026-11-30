@@ -39,7 +39,9 @@ const provision = async () => {
 
   const passwordHash = await hashPassword(password);
   const user = await prisma.$transaction(async (tx) => {
-    await tx.$queryRaw`SELECT pg_advisory_xact_lock(17011986, 1)`;
+    await tx.$queryRaw<{ acquired: boolean }[]>`
+      SELECT pg_advisory_xact_lock(17011986, 1) IS NULL AS acquired
+    `;
 
     const [existingUser, existingChairperson] = await Promise.all([
       tx.user.findUnique({
