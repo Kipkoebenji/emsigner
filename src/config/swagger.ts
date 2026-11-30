@@ -21,11 +21,13 @@ const swaggerOptions: swaggerJSDoc.Options = {
     tags: [
       {
         name: "Authentication",
-        description: "User registration, login, and profile endpoints.",
+        description:
+          "Public account registration and login, plus authenticated session operations.",
       },
       {
         name: "User Management",
-        description: "Chairperson-only user and role management endpoints.",
+        description:
+          "Chairperson-only operations for listing unassigned users and managing roles.",
       },
     ],
 
@@ -35,10 +37,25 @@ const swaggerOptions: swaggerJSDoc.Options = {
           type: "apiKey",
           in: "cookie",
           name: "session",
+          description:
+            "HttpOnly session cookie set by registration and login. It is valid for seven days, uses SameSite=Lax, and is Secure in production. The token identifies the user only; authorization roles are loaded from the database on each request.",
         },
       },
 
       schemas: {
+        UserRole: {
+          type: "string",
+          enum: ["CHAIRPERSON", "MEMBER", "SECRETARY"],
+          example: "SECRETARY",
+        },
+
+        NullableUserRole: {
+          type: "string",
+          nullable: true,
+          enum: ["CHAIRPERSON", "MEMBER", "SECRETARY"],
+          example: null,
+        },
+
         ErrorResponse: {
           type: "object",
           required: ["message"],
@@ -50,6 +67,25 @@ const swaggerOptions: swaggerJSDoc.Options = {
             fieldErrors: {
               type: "object",
               additionalProperties: { type: "string" },
+            },
+          },
+        },
+
+        ValidationError: {
+          type: "object",
+          required: ["message", "fieldErrors"],
+          properties: {
+            message: {
+              type: "string",
+              example: "Invalid registration details",
+            },
+            fieldErrors: {
+              type: "object",
+              additionalProperties: { type: "string" },
+              example: {
+                email: "Enter a valid email address",
+                password: "Password must be 8-128 characters",
+              },
             },
           },
         },
@@ -77,11 +113,50 @@ const swaggerOptions: swaggerJSDoc.Options = {
               example: "+254712345678",
             },
             role: {
-              type: "string",
-              nullable: true,
-              enum: ["CHAIRPERSON", "SECRETARY", "MEMBER"],
+              $ref: "#/components/schemas/NullableUserRole",
               example: null,
             },
+          },
+        },
+
+        UserResponse: {
+          type: "object",
+          required: ["user"],
+          properties: {
+            user: {
+              $ref: "#/components/schemas/User",
+            },
+          },
+          example: {
+            user: {
+              id: "2b4d5050-4d89-4eb6-b0d8-e63f4077e3f0",
+              fullName: "Benjamin Kipkoech",
+              email: "benjamin@example.com",
+              phone: "+254712345678",
+              role: "MEMBER",
+            },
+          },
+        },
+
+        PendingUsersResponse: {
+          type: "object",
+          required: ["users"],
+          properties: {
+            users: {
+              type: "array",
+              items: { $ref: "#/components/schemas/User" },
+            },
+          },
+          example: {
+            users: [
+              {
+                id: "2b4d5050-4d89-4eb6-b0d8-e63f4077e3f0",
+                fullName: "Jane Doe",
+                email: "jane.doe@example.com",
+                phone: "+254712345678",
+                role: null,
+              },
+            ],
           },
         },
 
@@ -92,15 +167,22 @@ const swaggerOptions: swaggerJSDoc.Options = {
             fullName: {
               type: "string",
               minLength: 2,
+              description: "Leading and trailing whitespace is trimmed.",
               example: "Benwil Kiprotich",
             },
             email: {
               type: "string",
               format: "email",
+              description: "Leading/trailing whitespace is trimmed; stored lowercase.",
               example: "benwil@gmail.com",
             },
             phone: {
               type: "string",
+              minLength: 7,
+              maxLength: 20,
+              pattern: "^[+()0-9.\\-\\s]{7,20}$",
+              description:
+                "Must contain 7-15 digits; spaces, +, parentheses, periods, and hyphens are accepted.",
               example: "+254712345678",
             },
             password: {
@@ -120,14 +202,15 @@ const swaggerOptions: swaggerJSDoc.Options = {
             email: {
               type: "string",
               format: "email",
-              example: "benjikorir@gmail.com",
+              description: "Leading/trailing whitespace is trimmed; matched case-insensitively.",
+              example: "benjamin@example.com",
             },
             password: {
               type: "string",
               minLength: 8,
               maxLength: 128,
               format: "password",
-              example: "12345678*",
+              example: "correct-horse-battery",
             },
           },
         },
@@ -142,9 +225,7 @@ const swaggerOptions: swaggerJSDoc.Options = {
               example: "jane.doe@example.com",
             },
             role: {
-              type: "string",
-              enum: ["CHAIRPERSON", "SECRETARY", "MEMBER"],
-              example: "SECRETARY",
+              $ref: "#/components/schemas/UserRole",
             },
           },
         },
@@ -154,29 +235,7 @@ const swaggerOptions: swaggerJSDoc.Options = {
           required: ["role"],
           properties: {
             role: {
-              type: "string",
-              enum: ["CHAIRPERSON", "SECRETARY", "MEMBER"],
-              example: "MEMBER",
-            },
-          },
-        },
-
-        AuthResponse: {
-          type: "object",
-          required: ["user"],
-          properties: {
-            user: {
-              $ref: "#/components/schemas/User",
-            },
-          },
-        },
-
-        CurrentUserResponse: {
-          type: "object",
-          required: ["user"],
-          properties: {
-            user: {
-              $ref: "#/components/schemas/User",
+              $ref: "#/components/schemas/UserRole",
             },
           },
         },
@@ -185,6 +244,7 @@ const swaggerOptions: swaggerJSDoc.Options = {
   },
 
   apis: ["./src/**/*.ts"],
+  failOnErrors: true,
 };
 
 export const swaggerSpec = swaggerJSDoc(swaggerOptions);
