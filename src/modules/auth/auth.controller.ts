@@ -27,5 +27,10 @@ export const logout: RequestHandler = (_req, res) => {
 };
 
 export const assignRole: RequestHandler = async (req, res) => {
-  res.json(await authService.assignRole(req.body as AssignRoleInput));
+  res.json(
+    await authService.assignRole(
+      req.auth!.userId,
+      req.body as AssignRoleInput,
+    ),
+  );
 };

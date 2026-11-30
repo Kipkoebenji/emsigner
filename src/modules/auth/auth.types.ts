@@ -12,6 +12,10 @@ export type AssignRoleInput = {
   role: UserRole;
 };
 
+export type ChangeUserRoleInput = {
+  role: UserRole;
+};
+
 export type LoginInput = {
   email: string;
   password: string;

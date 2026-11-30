@@ -1,69 +1,96 @@
 import "dotenv/config";
-import { createInterface } from "node:readline/promises";
-import { stdin as input, stdout as output } from "node:process";
 import { UserRole } from "../generated/prisma/enums.js";
 import { prisma } from "../lib/prisma.js";
 import { hashPassword } from "../src/utils/password.js";
 
-const [fullName, email] = process.argv.slice(2);
+const required = (name: string): string => {
+  const value = process.env[name]?.trim();
+  if (!value) {
+    throw new Error(`${name} is required`);
+  }
+  return value;
+};
 
-if (!fullName || !email) {
-  console.error('Usage: pnpm create-chairperson "Full Name" email@example.com');
-  process.exitCode = 1;
-} else {
-  const normalizedEmail = email.trim().toLowerCase();
-  const existingChairperson = await prisma.user.findFirst({
-    where: { role: UserRole.CHAIRPERSON },
-    select: { id: true },
+const provision = async () => {
+  const fullName = required("INITIAL_CHAIRPERSON_NAME");
+  const email = required("INITIAL_CHAIRPERSON_EMAIL").toLowerCase();
+  const phone = required("INITIAL_CHAIRPERSON_PHONE");
+  const password = process.env.INITIAL_CHAIRPERSON_PASSWORD;
+
+  if (fullName.length < 2 || fullName.length > 120) {
+    throw new Error("INITIAL_CHAIRPERSON_NAME must be 2-120 characters");
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    throw new Error("INITIAL_CHAIRPERSON_EMAIL must be a valid email address");
+  }
+  const digitCount = phone.replace(/\D/g, "").length;
+  if (
+    !/^[+()\d.\-\s]{7,20}$/.test(phone) ||
+    digitCount < 7 ||
+    digitCount > 15
+  ) {
+    throw new Error("INITIAL_CHAIRPERSON_PHONE must be a valid phone number");
+  }
+  if (!password || password.length < 8 || password.length > 128) {
+    throw new Error(
+      "INITIAL_CHAIRPERSON_PASSWORD must be 8-128 characters",
+    );
+  }
+
+  const passwordHash = await hashPassword(password);
+  const user = await prisma.$transaction(async (tx) => {
+    await tx.$queryRaw`SELECT pg_advisory_xact_lock(17011986, 1)`;
+
+    const [existingUser, existingChairperson] = await Promise.all([
+      tx.user.findUnique({
+        where: { email },
+        select: { id: true, role: true, fullName: true },
+      }),
+      tx.user.findFirst({
+        where: { role: UserRole.CHAIRPERSON },
+        select: { id: true },
+      }),
+    ]);
+
+    if (existingUser?.role === UserRole.CHAIRPERSON) {
+      return { user: existingUser, created: false };
+    }
+    if (existingChairperson) {
+      throw new Error(
+        "A chairperson already exists; initial provisioning was not applied",
+      );
+    }
+    if (existingUser) {
+      throw new Error(
+        "The configured email already belongs to a non-chairperson account",
+      );
+    }
+
+    const createdUser = await tx.user.create({
+      data: {
+        fullName,
+        email,
+        phone,
+        passwordHash,
+        role: UserRole.CHAIRPERSON,
+      },
+      select: { id: true, fullName: true, role: true },
+    });
+    return { user: createdUser, created: true };
   });
 
-  if (existingChairperson) {
-    console.error(
-      "A chairperson already exists. Use the authenticated API to create another one.",
-    );
-    process.exitCode = 1;
-  } else {
-    const existingUser = await prisma.user.findUnique({
-      where: { email: normalizedEmail },
-      select: { id: true },
-    });
+  console.log(
+    user.created
+      ? `Created initial chairperson ${user.user.fullName} (${user.user.id})`
+      : `Initial chairperson already provisioned (${user.user.id})`,
+  );
+};
 
-    if (existingUser) {
-      console.error("A user with that email already exists.");
-      process.exitCode = 1;
-    } else {
-      const readline = createInterface({ input, output });
-      const password = await readline.question(
-        "Chairperson password (hidden input is unavailable in this script): ",
-      );
-      const confirmation = await readline.question("Confirm password: ");
-      readline.close();
-
-      if (
-        password.length < 8 ||
-        password.length > 128 ||
-        password !== confirmation
-      ) {
-        console.error(
-          "Passwords must match and be between 8 and 128 characters.",
-        );
-        process.exitCode = 1;
-      } else {
-        const user = await prisma.user.create({
-          data: {
-            fullName: fullName.trim(),
-            email: normalizedEmail,
-            passwordHash: await hashPassword(password),
-            role: UserRole.CHAIRPERSON,
-          },
-          select: { id: true, fullName: true, email: true, role: true },
-        });
-        console.log(
-          `Created chairperson ${user.fullName} (${user.email}) with id ${user.id}`,
-        );
-      }
-    }
-  }
+try {
+  await provision();
+} catch (error: unknown) {
+  console.error(error instanceof Error ? error.message : "Provisioning failed");
+  process.exitCode = 1;
+} finally {
+  await prisma.$disconnect();
 }
-
-await prisma.$disconnect();

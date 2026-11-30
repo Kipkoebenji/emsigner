@@ -31,6 +31,7 @@ export type UserMinAggregateOutputType = {
   phone: string | null
   passwordHash: string | null
   role: $Enums.UserRole | null
+  isActive: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -42,6 +43,7 @@ export type UserMaxAggregateOutputType = {
   phone: string | null
   passwordHash: string | null
   role: $Enums.UserRole | null
+  isActive: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -53,6 +55,7 @@ export type UserCountAggregateOutputType = {
   phone: number
   passwordHash: number
   role: number
+  isActive: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -66,6 +69,7 @@ export type UserMinAggregateInputType = {
   phone?: true
   passwordHash?: true
   role?: true
+  isActive?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -77,6 +81,7 @@ export type UserMaxAggregateInputType = {
   phone?: true
   passwordHash?: true
   role?: true
+  isActive?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -88,6 +93,7 @@ export type UserCountAggregateInputType = {
   phone?: true
   passwordHash?: true
   role?: true
+  isActive?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -172,6 +178,7 @@ export type UserGroupByOutputType = {
   phone: string
   passwordHash: string
   role: $Enums.UserRole | null
+  isActive: boolean
   createdAt: Date
   updatedAt: Date
   _count: UserCountAggregateOutputType | null
@@ -204,6 +211,7 @@ export type UserWhereInput = {
   phone?: Prisma.StringFilter<"User"> | string
   passwordHash?: Prisma.StringFilter<"User"> | string
   role?: Prisma.EnumUserRoleNullableFilter<"User"> | $Enums.UserRole | null
+  isActive?: Prisma.BoolFilter<"User"> | boolean
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   documentsUploaded?: Prisma.DocumentListRelationFilter
@@ -220,6 +228,7 @@ export type UserOrderByWithRelationInput = {
   phone?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   role?: Prisma.SortOrderInput | Prisma.SortOrder
+  isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   documentsUploaded?: Prisma.DocumentOrderByRelationAggregateInput
@@ -239,6 +248,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   phone?: Prisma.StringFilter<"User"> | string
   passwordHash?: Prisma.StringFilter<"User"> | string
   role?: Prisma.EnumUserRoleNullableFilter<"User"> | $Enums.UserRole | null
+  isActive?: Prisma.BoolFilter<"User"> | boolean
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   documentsUploaded?: Prisma.DocumentListRelationFilter
@@ -255,6 +265,7 @@ export type UserOrderByWithAggregationInput = {
   phone?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   role?: Prisma.SortOrderInput | Prisma.SortOrder
+  isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
@@ -272,6 +283,7 @@ export type UserScalarWhereWithAggregatesInput = {
   phone?: Prisma.StringWithAggregatesFilter<"User"> | string
   passwordHash?: Prisma.StringWithAggregatesFilter<"User"> | string
   role?: Prisma.EnumUserRoleNullableWithAggregatesFilter<"User"> | $Enums.UserRole | null
+  isActive?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
 }
@@ -283,6 +295,7 @@ export type UserCreateInput = {
   phone: string
   passwordHash: string
   role?: $Enums.UserRole | null
+  isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   documentsUploaded?: Prisma.DocumentCreateNestedManyWithoutUploadedByInput
@@ -299,6 +312,7 @@ export type UserUncheckedCreateInput = {
   phone: string
   passwordHash: string
   role?: $Enums.UserRole | null
+  isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   documentsUploaded?: Prisma.DocumentUncheckedCreateNestedManyWithoutUploadedByInput
@@ -315,6 +329,7 @@ export type UserUpdateInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.NullableEnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   documentsUploaded?: Prisma.DocumentUpdateManyWithoutUploadedByNestedInput
@@ -331,6 +346,7 @@ export type UserUncheckedUpdateInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.NullableEnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   documentsUploaded?: Prisma.DocumentUncheckedUpdateManyWithoutUploadedByNestedInput
@@ -347,6 +363,7 @@ export type UserCreateManyInput = {
   phone: string
   passwordHash: string
   role?: $Enums.UserRole | null
+  isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -358,6 +375,7 @@ export type UserUpdateManyMutationInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.NullableEnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -369,6 +387,7 @@ export type UserUncheckedUpdateManyInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.NullableEnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -380,6 +399,7 @@ export type UserCountOrderByAggregateInput = {
   phone?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   role?: Prisma.SortOrder
+  isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -391,6 +411,7 @@ export type UserMaxOrderByAggregateInput = {
   phone?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   role?: Prisma.SortOrder
+  isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -402,6 +423,7 @@ export type UserMinOrderByAggregateInput = {
   phone?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   role?: Prisma.SortOrder
+  isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -417,6 +439,10 @@ export type StringFieldUpdateOperationsInput = {
 
 export type NullableEnumUserRoleFieldUpdateOperationsInput = {
   set?: $Enums.UserRole | null
+}
+
+export type BoolFieldUpdateOperationsInput = {
+  set?: boolean
 }
 
 export type DateTimeFieldUpdateOperationsInput = {
@@ -500,6 +526,7 @@ export type UserCreateWithoutDocumentsUploadedInput = {
   phone: string
   passwordHash: string
   role?: $Enums.UserRole | null
+  isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   documentsToSign?: Prisma.DocumentSignerCreateNestedManyWithoutUserInput
@@ -515,6 +542,7 @@ export type UserUncheckedCreateWithoutDocumentsUploadedInput = {
   phone: string
   passwordHash: string
   role?: $Enums.UserRole | null
+  isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   documentsToSign?: Prisma.DocumentSignerUncheckedCreateNestedManyWithoutUserInput
@@ -546,6 +574,7 @@ export type UserUpdateWithoutDocumentsUploadedInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.NullableEnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   documentsToSign?: Prisma.DocumentSignerUpdateManyWithoutUserNestedInput
@@ -561,6 +590,7 @@ export type UserUncheckedUpdateWithoutDocumentsUploadedInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.NullableEnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   documentsToSign?: Prisma.DocumentSignerUncheckedUpdateManyWithoutUserNestedInput
@@ -576,6 +606,7 @@ export type UserCreateWithoutDocumentsToSignInput = {
   phone: string
   passwordHash: string
   role?: $Enums.UserRole | null
+  isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   documentsUploaded?: Prisma.DocumentCreateNestedManyWithoutUploadedByInput
@@ -591,6 +622,7 @@ export type UserUncheckedCreateWithoutDocumentsToSignInput = {
   phone: string
   passwordHash: string
   role?: $Enums.UserRole | null
+  isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   documentsUploaded?: Prisma.DocumentUncheckedCreateNestedManyWithoutUploadedByInput
@@ -622,6 +654,7 @@ export type UserUpdateWithoutDocumentsToSignInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.NullableEnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   documentsUploaded?: Prisma.DocumentUpdateManyWithoutUploadedByNestedInput
@@ -637,6 +670,7 @@ export type UserUncheckedUpdateWithoutDocumentsToSignInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.NullableEnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   documentsUploaded?: Prisma.DocumentUncheckedUpdateManyWithoutUploadedByNestedInput
@@ -652,6 +686,7 @@ export type UserCreateWithoutSignaturesInput = {
   phone: string
   passwordHash: string
   role?: $Enums.UserRole | null
+  isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   documentsUploaded?: Prisma.DocumentCreateNestedManyWithoutUploadedByInput
@@ -667,6 +702,7 @@ export type UserUncheckedCreateWithoutSignaturesInput = {
   phone: string
   passwordHash: string
   role?: $Enums.UserRole | null
+  isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   documentsUploaded?: Prisma.DocumentUncheckedCreateNestedManyWithoutUploadedByInput
@@ -698,6 +734,7 @@ export type UserUpdateWithoutSignaturesInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.NullableEnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   documentsUploaded?: Prisma.DocumentUpdateManyWithoutUploadedByNestedInput
@@ -713,6 +750,7 @@ export type UserUncheckedUpdateWithoutSignaturesInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.NullableEnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   documentsUploaded?: Prisma.DocumentUncheckedUpdateManyWithoutUploadedByNestedInput
@@ -728,6 +766,7 @@ export type UserCreateWithoutSigningKeysInput = {
   phone: string
   passwordHash: string
   role?: $Enums.UserRole | null
+  isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   documentsUploaded?: Prisma.DocumentCreateNestedManyWithoutUploadedByInput
@@ -743,6 +782,7 @@ export type UserUncheckedCreateWithoutSigningKeysInput = {
   phone: string
   passwordHash: string
   role?: $Enums.UserRole | null
+  isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   documentsUploaded?: Prisma.DocumentUncheckedCreateNestedManyWithoutUploadedByInput
@@ -774,6 +814,7 @@ export type UserUpdateWithoutSigningKeysInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.NullableEnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   documentsUploaded?: Prisma.DocumentUpdateManyWithoutUploadedByNestedInput
@@ -789,6 +830,7 @@ export type UserUncheckedUpdateWithoutSigningKeysInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.NullableEnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   documentsUploaded?: Prisma.DocumentUncheckedUpdateManyWithoutUploadedByNestedInput
@@ -804,6 +846,7 @@ export type UserCreateWithoutAuditLogsInput = {
   phone: string
   passwordHash: string
   role?: $Enums.UserRole | null
+  isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   documentsUploaded?: Prisma.DocumentCreateNestedManyWithoutUploadedByInput
@@ -819,6 +862,7 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   phone: string
   passwordHash: string
   role?: $Enums.UserRole | null
+  isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   documentsUploaded?: Prisma.DocumentUncheckedCreateNestedManyWithoutUploadedByInput
@@ -850,6 +894,7 @@ export type UserUpdateWithoutAuditLogsInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.NullableEnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   documentsUploaded?: Prisma.DocumentUpdateManyWithoutUploadedByNestedInput
@@ -865,6 +910,7 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.NullableEnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   documentsUploaded?: Prisma.DocumentUncheckedUpdateManyWithoutUploadedByNestedInput
@@ -947,6 +993,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   phone?: boolean
   passwordHash?: boolean
   role?: boolean
+  isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   documentsUploaded?: boolean | Prisma.User$documentsUploadedArgs<ExtArgs>
@@ -964,6 +1011,7 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   phone?: boolean
   passwordHash?: boolean
   role?: boolean
+  isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["user"]>
@@ -975,6 +1023,7 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   phone?: boolean
   passwordHash?: boolean
   role?: boolean
+  isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["user"]>
@@ -986,11 +1035,12 @@ export type UserSelectScalar = {
   phone?: boolean
   passwordHash?: boolean
   role?: boolean
+  isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "fullName" | "email" | "phone" | "passwordHash" | "role" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "fullName" | "email" | "phone" | "passwordHash" | "role" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   documentsUploaded?: boolean | Prisma.User$documentsUploadedArgs<ExtArgs>
   documentsToSign?: boolean | Prisma.User$documentsToSignArgs<ExtArgs>
@@ -1018,6 +1068,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     phone: string
     passwordHash: string
     role: $Enums.UserRole | null
+    isActive: boolean
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["user"]>
@@ -1454,6 +1505,7 @@ export interface UserFieldRefs {
   readonly phone: Prisma.FieldRef<"User", 'String'>
   readonly passwordHash: Prisma.FieldRef<"User", 'String'>
   readonly role: Prisma.FieldRef<"User", 'UserRole'>
+  readonly isActive: Prisma.FieldRef<"User", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"User", 'DateTime'>
 }

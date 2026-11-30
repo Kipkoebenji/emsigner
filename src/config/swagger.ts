@@ -23,6 +23,10 @@ const swaggerOptions: swaggerJSDoc.Options = {
         name: "Authentication",
         description: "User registration, login, and profile endpoints.",
       },
+      {
+        name: "User Management",
+        description: "Chairperson-only user and role management endpoints.",
+      },
     ],
 
     components: {
@@ -141,6 +145,18 @@ const swaggerOptions: swaggerJSDoc.Options = {
               type: "string",
               enum: ["CHAIRPERSON", "SECRETARY", "MEMBER"],
               example: "SECRETARY",
+            },
+          },
+        },
+
+        ChangeUserRoleRequest: {
+          type: "object",
+          required: ["role"],
+          properties: {
+            role: {
+              type: "string",
+              enum: ["CHAIRPERSON", "SECRETARY", "MEMBER"],
+              example: "MEMBER",
             },
           },
         },
