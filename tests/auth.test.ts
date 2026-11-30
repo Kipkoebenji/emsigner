@@ -8,10 +8,6 @@ import {
 } from "../src/modules/auth/auth.middleware.js";
 import { SESSION_COOKIE } from "../src/modules/auth/cookie.js";
 import { signToken } from "../src/modules/auth/token.js";
-import {
-  validateChangeRole,
-  validatePendingUsersQuery,
-} from "../src/modules/auth/auth.validation.js";
 
 const responseStub = () => {
   let statusCode = 200;
@@ -123,30 +119,4 @@ test("malformed tokens are rejected as unauthenticated", async () => {
 
   assert.equal(nextCalled, false);
   assert.equal(res.statusCode, 401);
-});
-
-test("user management query and role values are validated", () => {
-  const invalidQueryResponse = responseStub();
-  let queryNextCalled = false;
-  validatePendingUsersQuery(
-    { query: { status: "all" } } as unknown as Request,
-    invalidQueryResponse.response,
-    () => {
-      queryNextCalled = true;
-    },
-  );
-  assert.equal(queryNextCalled, false);
-  assert.equal(invalidQueryResponse.statusCode, 400);
-
-  const invalidRoleResponse = responseStub();
-  let roleNextCalled = false;
-  validateChangeRole(
-    { params: { id: "user-1" }, body: { role: "ADMIN" } } as unknown as Request,
-    invalidRoleResponse.response,
-    () => {
-      roleNextCalled = true;
-    },
-  );
-  assert.equal(roleNextCalled, false);
-  assert.equal(invalidRoleResponse.statusCode, 400);
 });

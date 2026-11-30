@@ -1,9 +1,12 @@
 import type { RequestHandler } from "express";
-import * as authService from "./auth.service.js";
-import type { ChangeUserRoleInput } from "./auth.types.js";
+import * as usersService from "./users.service.js";
+import { getValidatedListUsersQuery } from "./users.validation.js";
+import type { ChangeUserRoleInput } from "./users.types.js";
 
-export const listPending: RequestHandler = async (_req, res) => {
-  res.json({ users: await authService.listPendingUsers() });
+export const list: RequestHandler = async (req, res) => {
+  res.json(
+    await usersService.listUsers(getValidatedListUsersQuery(req.query)),
+  );
 };
 
 export const changeRole: RequestHandler = async (req, res) => {
@@ -17,10 +20,10 @@ export const changeRole: RequestHandler = async (req, res) => {
   }
 
   res.json(
-    await authService.changeUserRole(
+    await usersService.changeUserRole(
       req.auth!.userId,
       targetUserId,
-      (req.body as ChangeUserRoleInput).role,
+      req.body as ChangeUserRoleInput,
     ),
   );
 };

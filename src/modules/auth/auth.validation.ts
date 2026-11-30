@@ -102,38 +102,3 @@ export const validateAssignRole: RequestHandler = (req, res, next) => {
   } satisfies AssignRoleInput;
   next();
 };
-
-export const validatePendingUsersQuery: RequestHandler = (req, res, next) => {
-  const allowedParams = new Set(["status"]);
-  const hasUnexpectedParam = Object.keys(req.query).some(
-    (key) => !allowedParams.has(key),
-  );
-  if (hasUnexpectedParam || req.query.status !== "pending") {
-    res.status(400).json({
-      message: "Invalid user query",
-      fieldErrors: { status: "Status must be pending" },
-    });
-    return;
-  }
-  next();
-};
-
-export const validateChangeRole: RequestHandler = (req, res, next) => {
-  const body: unknown = req.body;
-  if (!isRecord(body) || !isUserRole(body.role)) {
-    res.status(400).json({
-      message: "Invalid role assignment",
-      fieldErrors: { role: "Select a valid role" },
-    });
-    return;
-  }
-  if (typeof req.params.id !== "string" || req.params.id.trim().length === 0) {
-    res.status(400).json({
-      message: "Invalid user id",
-      fieldErrors: { id: "Provide a valid user id" },
-    });
-    return;
-  }
-  req.body = { role: body.role };
-  next();
-};

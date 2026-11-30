@@ -22,3 +22,25 @@ characters), and `FRONTEND_URL` to be configured.
 
 Apply database migrations with `pnpm exec prisma migrate deploy` before
 starting the application.
+
+## Chairperson user management
+
+After signing in, use the cookie jar for both user-management endpoints:
+
+```sh
+# Sign in and save the session cookie.
+curl -i -c cookies.txt -b cookies.txt \
+  -H 'Content-Type: application/json' \
+  -d '{"email":"chairperson@example.com","password":"your-password"}' \
+  http://localhost:3000/api/auth/login
+
+# List users (status can be pending, assigned, or all).
+curl -b cookies.txt \
+  'http://localhost:3000/api/users?status=all&search=jane&page=1&pageSize=20'
+
+# Assign or revoke a role (set role to null to revoke access).
+curl -i -b cookies.txt -X PATCH \
+  -H 'Content-Type: application/json' \
+  -d '{"role":"MEMBER"}' \
+  http://localhost:3000/api/users/USER_ID/role
+```

@@ -27,7 +27,7 @@ const swaggerOptions: swaggerJSDoc.Options = {
       {
         name: "User Management",
         description:
-          "Chairperson-only operations for listing unassigned users and managing roles.",
+          "Chairperson-only operations for listing users and managing roles.",
       },
     ],
 
@@ -119,6 +119,38 @@ const swaggerOptions: swaggerJSDoc.Options = {
           },
         },
 
+        ManagedUser: {
+          type: "object",
+          required: [
+            "id",
+            "fullName",
+            "email",
+            "phone",
+            "role",
+            "createdAt",
+          ],
+          properties: {
+            id: {
+              type: "string",
+              format: "uuid",
+              example: "2b4d5050-4d89-4eb6-b0d8-e63f4077e3f0",
+            },
+            fullName: { type: "string", example: "Benjamin Kipkoech" },
+            email: {
+              type: "string",
+              format: "email",
+              example: "benjamin@example.com",
+            },
+            phone: { type: "string", example: "+254712345678" },
+            role: { $ref: "#/components/schemas/NullableUserRole" },
+            createdAt: {
+              type: "string",
+              format: "date-time",
+              example: "2026-11-30T06:45:21.600Z",
+            },
+          },
+        },
+
         UserResponse: {
           type: "object",
           required: ["user"],
@@ -138,13 +170,38 @@ const swaggerOptions: swaggerJSDoc.Options = {
           },
         },
 
-        PendingUsersResponse: {
+        ManagedUserResponse: {
           type: "object",
-          required: ["users"],
+          required: ["user"],
+          properties: {
+            user: { $ref: "#/components/schemas/ManagedUser" },
+          },
+        },
+
+        UsersResponse: {
+          type: "object",
+          required: ["users", "total", "page", "pageSize", "chairpersonCount"],
           properties: {
             users: {
               type: "array",
-              items: { $ref: "#/components/schemas/User" },
+              items: { $ref: "#/components/schemas/ManagedUser" },
+            },
+            total: {
+              type: "integer",
+              example: 42,
+            },
+            page: {
+              type: "integer",
+              example: 1,
+            },
+            pageSize: {
+              type: "integer",
+              example: 20,
+            },
+            chairpersonCount: {
+              type: "integer",
+              description: "Number of users currently assigned the CHAIRPERSON role.",
+              example: 1,
             },
           },
           example: {
@@ -155,8 +212,13 @@ const swaggerOptions: swaggerJSDoc.Options = {
                 email: "jane.doe@example.com",
                 phone: "+254712345678",
                 role: null,
+                createdAt: "2026-11-30T06:45:21.600Z",
               },
             ],
+            total: 1,
+            page: 1,
+            pageSize: 20,
+            chairpersonCount: 1,
           },
         },
 
@@ -235,7 +297,7 @@ const swaggerOptions: swaggerJSDoc.Options = {
           required: ["role"],
           properties: {
             role: {
-              $ref: "#/components/schemas/UserRole",
+              $ref: "#/components/schemas/NullableUserRole",
             },
           },
         },
